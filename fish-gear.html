@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>養魚設備清單</title>
+<meta name="claude:search" content="新手養魚的設備檢查清單，依類別列出魚缸、過濾、控溫、照明、水質與日常維護用品。可勾選已備好的項目、只看必備項目，並附開缸步驟。適合淡水熱帶魚水族缸入門。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f2f8f9;--card:#fff;--ink:#12313a;--sub:#55727a;--line:#d5e5e8;--acc:#0b7a8a;--tag:#fdecd2;--tagink:#8a4b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1b20;--card:#142830;--ink:#e3f1f3;--sub:#96b2b9;--line:#26424b;--acc:#4cc3d4;--tag:#4a3414;--tagink:#ffd59a}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif}
+main{max-width:720px;margin:auto;padding:24px 16px 48px}
+h1{margin:0 0 4px;font-size:28px}h2{font-size:19px;margin:28px 0 8px}p{margin:4px 0;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>🐠 養魚設備清單</h1>
+<p>以淡水熱帶魚、約 60 公分（2 尺）魚缸的新手為基準。勾選已備好的項目。</p>
+<style>
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
+progress{flex:1;min-width:140px;accent-color:var(--acc)}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:4px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);color:var(--bg)}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+li+li{border-top:1px solid var(--line)}
+label{display:flex;gap:12px;padding:10px 14px;cursor:pointer}
+input{width:18px;height:18px;margin-top:4px;accent-color:var(--acc);flex:none}
+label small{display:block;color:var(--sub)}
+input:checked+span b{text-decoration:line-through;opacity:.6}
+.tag{font-size:12px;background:var(--tag);color:var(--tagink);border-radius:5px;padding:0 6px;margin-left:6px}
+.only li.opt{display:none}
+</style>
+<div class="bar"><strong id="count"></strong><progress id="prog" value="0" max="1"></progress><button id="only" aria-pressed="false">只看必備</button><button id="reset">清除勾選</button></div>
+<div id="list"></div>
+<h2>開缸順序</h2>
+<ol>
+<li>魚缸放在穩固、水平、避免日曬的位置。</li>
+<li>洗淨底砂，鋪好造景，加入除氯後的水。</li>
+<li>開啟過濾與控溫設備，加入硝化菌。</li>
+<li>空缸養水（建立硝化系統），通常約 4～6 週，用試劑確認氨與亞硝酸鹽降到 0。</li>
+<li>少量分批放魚，先對溫、對水。</li>
+</ol>
+<p>海水缸另外需要鹽度計、海水素、蛋白質除沫器與造流馬達，預算與難度都較高。</p>
+</main>
+<script>
+const data=[
+["魚缸基本",[["k1","魚缸","60×30×36 公分，約 60 公升；水量大較穩定",1],["k2","魚缸架或穩固底櫃","裝滿水與造景可能超過 80 公斤",1],["k3","缸底墊","分散壓力、避免刮傷",1],["k4","上蓋","防跳缸、減少蒸發",0]]],
+["過濾與打氣",[["f1","過濾器","上部、外掛或圓桶；每小時流量約水量 5～10 倍",1],["f2","濾材","陶瓷環、生化球、過濾棉",1],["f3","打氣機、氣管、氣泡石","增加溶氧，夏天尤其有用",0],["f4","止逆閥","防止停電時水倒流進打氣機",0]]],
+["溫度與照明",[["t1","溫度計","每天看一眼水溫",1],["t2","控溫加熱器","熱帶魚冬天需要；約每公升 1 瓦",1],["t3","散熱風扇","夏季降溫用",0],["t4","水族燈","每天約 6～8 小時",0],["t5","定時器","自動開關燈",0]]],
+["水質管理",[["w1","除氯劑（水質穩定劑）","處理自來水中的氯",1],["w2","硝化菌","幫助建立過濾系統",1],["w3","水質測試劑","氨、亞硝酸鹽、硝酸鹽、pH",1]]],
+["造景",[["d1","底砂","依魚種與水草選擇",0],["d2","沉木、石頭、躲避屋","提供躲藏空間，避免尖銳邊角",0],["d3","水草（真草或仿真）","真草可能需要底肥與較強燈光",0]]],
+["日常維護",[["m1","換水管（虹吸管）","邊換水邊吸底砂髒污",1],["m2","專用水桶","不要沾到清潔劑",1],["m3","魚網","撈魚、撈雜物",1],["m4","魚飼料","依魚種挑選，少量餵食",1],["m5","刮藻刷或磁力刷","清理缸壁",0],["m6","隔離缸","新魚觀察、病魚治療",0]]]
+];
+const $=i=>document.getElementById(i),KEY="fish-gear";
+let s={done:{},only:false};
+try{s=Object.assign(s,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+function start(saved){
+if(saved&&saved.done)s=saved;
+$("list").innerHTML=data.map(([h,items])=>`<section><h2>${h}</h2><ul>${items.map(([id,n,d,req])=>`<li class="${req?"":"opt"}"><label><input type="checkbox" id="${id}" ${s.done[id]?"checked":""}><span><b>${n}</b>${req?'<i class="tag">必備</i>':""}<small>${d}</small></span></label></li>`).join("")}</ul></section>`).join("");
+draw()}
+function draw(){
+document.body.classList.toggle("only",s.only);$("only").setAttribute("aria-pressed",s.only);
+const all=[...document.querySelectorAll("#list li"+(s.only?":not(.opt)":"")+" input")],n=all.filter(x=>x.checked).length;
+$("count").textContent=`已備好 ${n} / ${all.length}`;$("prog").max=all.length;$("prog").value=n;
+try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+$("list").onchange=e=>{s.done[e.target.id]=e.target.checked;draw()};
+$("only").onclick=()=>{s.only=!s.only;draw()};
+$("reset").onclick=()=>{s.done={};document.querySelectorAll("#list input").forEach(x=>x.checked=false);draw()};
+window.claude?.hot?.snapshot(()=>s);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+</script>
+</body>
+</html>
